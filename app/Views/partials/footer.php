@@ -57,7 +57,7 @@ $iconosRedes = [
         </div>
         <div class="footer-legal">
             <span>© <?= date('Y') ?> Cycloid Talent SAS · <?= esc($sitio->direccion) ?></span>
-            <span><a href="<?= base_url('privacidad') ?>">Política de privacidad</a> · <a href="<?= base_url('terminos') ?>">Términos de uso</a></span>
+            <span><a href="<?= base_url('privacidad') ?>">Política de privacidad</a> · <a href="<?= base_url('terminos') ?>">Términos de uso</a> · <a href="<?= base_url('admin') ?>" rel="nofollow" class="footer-panel">Panel</a></span>
         </div>
     </div>
 </footer>

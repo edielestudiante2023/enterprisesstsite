@@ -374,3 +374,4 @@ section { padding: 72px 0; }
 /* Enlace para saltar al contenido: oculto hasta recibir el foco con el teclado. */
 .sr-saltar { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; background: var(--azul); color: var(--blanco); border-radius: 8px; font-weight: 700; text-decoration: none; }
 .sr-saltar:focus { top: 12px; color: var(--blanco); }
+.footer-panel { opacity: .6; }
