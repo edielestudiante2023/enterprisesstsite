@@ -125,7 +125,7 @@
                 <div class="blog-form-field">
                     <label>Contenido *</label>
                     <div id="editor"></div>
-                    <textarea name="contenido" id="contenido" style="display:none;"><?= old('contenido', $post['contenido'] ?? '') ?></textarea>
+                    <textarea name="contenido" id="blog-contenido" style="display:none;"><?= old('contenido', $post['contenido'] ?? '') ?></textarea>
                 </div>
 
                 <div class="blog-form-field">
@@ -191,7 +191,7 @@
         }
     });
 
-    var textarea = document.getElementById('contenido');
+    var textarea = document.getElementById('blog-contenido');
     if (textarea.value.trim() !== '') {
         quill.clipboard.dangerouslyPasteHTML(textarea.value);
     }
