@@ -10,13 +10,7 @@
                 <h1 style="margin-bottom:6px;">Blog</h1>
                 <p style="color:var(--color-muted); margin:0;">Sesión: <strong><?= esc(session()->get('user_name')) ?></strong> · <?= esc(session()->get('user_email')) ?></p>
             </div>
-            <div style="display:flex; gap:8px;">
-                <a href="<?= base_url('admin/usuarios') ?>" class="btn btn-ghost">Usuarios</a>
-                <form method="post" action="<?= base_url('cerrar-sesion') ?>" style="margin:0;">
-                    <?= csrf_field() ?>
-                    <button type="submit" class="btn btn-outline">Cerrar sesión</button>
-                </form>
-            </div>
+            <?= view('pages/admin/_nav', ['actual' => 'blog']) ?>
         </div>
 
         <?php $error = session()->getFlashdata('error'); if (is_string($error) && $error !== ''): ?>
@@ -95,6 +89,9 @@
                                     <td><?= esc(date('d/m/Y', strtotime($p['created_at']))) ?></td>
                                     <td>
                                         <a href="<?= base_url('admin/blog/editar/' . $p['id']) ?>" class="btn btn-ghost" style="padding:6px 10px; font-size:.85rem;">Editar</a>
+                                        <?php if ((int) $p['publicado'] === 1): ?>
+                                            <a href="<?= base_url('admin/campanas/nueva?post=' . $p['id']) ?>" class="btn btn-ghost" style="padding:6px 10px; font-size:.85rem; color:var(--color-primary);" title="Crear una campaña de correo para compartir este artículo con tus contactos">Compartir</a>
+                                        <?php endif; ?>
                                         <form method="post" action="<?= base_url('admin/blog/toggle/' . $p['id']) ?>" style="display:inline; margin:0;">
                                             <?= csrf_field() ?>
                                             <button type="submit" class="btn btn-ghost" style="padding:6px 10px; font-size:.85rem; color:var(--color-secondary);">

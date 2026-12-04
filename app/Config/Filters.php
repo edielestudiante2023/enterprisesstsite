@@ -83,7 +83,8 @@ class Filters extends BaseFilters
         'before' => [
             // 'honeypot',
             'utmFirstTouch',
-            'csrf',
+            // La baja en un clic de Gmail/Outlook (List-Unsubscribe-Post) llega por POST sin token.
+            'csrf' => ['except' => ['unsubscribe/*']],
             // 'invalidchars',
         ],
         'after' => [
