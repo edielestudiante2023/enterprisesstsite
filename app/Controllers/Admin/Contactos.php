@@ -70,7 +70,7 @@ class Contactos extends BaseController
      */
     public function timeline()
     {
-        $db = db_connect();
+        $db = db_connect('contactos');
 
         // Años disponibles (dinámico). Siempre incluye el año actual.
         $currentYear = (int) date('Y');
@@ -213,7 +213,7 @@ class Contactos extends BaseController
 
         try {
             $importer = new CsvContactImporter();
-            $result = $importer->import($absPath, (int) session()->get('user_id') ?: null);
+            $result = $importer->import($absPath, EmailContactModel::ORIGEN_ESS);
         } catch (\Throwable $e) {
             @unlink($absPath);
             return redirect()->back()->with('error', 'Error al procesar el CSV: ' . $e->getMessage());
@@ -398,7 +398,7 @@ class Contactos extends BaseController
                 'company'     => $company !== '' ? $company : null,
                 'source'      => 'ad-extraction',
                 'subscribed'  => 1,
-                'imported_by' => session()->get('user_id'),
+                'notes'       => EmailContactModel::ORIGEN_ESS,
                 'imported_at' => date('Y-m-d H:i:s'),
             ], true);
             $saved++;
@@ -471,7 +471,7 @@ class Contactos extends BaseController
             'company'     => $company !== '' ? $company : null,
             'source'      => 'manual',
             'subscribed'  => 1,
-            'imported_by' => session()->get('user_id'),
+            'notes'       => EmailContactModel::ORIGEN_ESS,
             'imported_at' => date('Y-m-d H:i:s'),
         ], true);
 

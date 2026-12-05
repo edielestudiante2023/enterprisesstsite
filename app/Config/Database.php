@@ -226,6 +226,26 @@ class Database extends Config
         ],
     ];
 
+    /**
+     * Lista de contactos compartida con psyrisksite (tabla email_contacts de la base psyrisksite).
+     * Mismo servidor y usuario que la base del sitio: si .env no trae database.contactos.*,
+     * se copian las credenciales del grupo default. Ver __construct().
+     */
+    public array $contactos = [
+        'DSN'      => '',
+        'hostname' => '',
+        'username' => '',
+        'password' => '',
+        'database' => 'psyrisksite',
+        'DBDriver' => 'MySQLi',
+        'DBPrefix' => '',
+        'pConnect' => false,
+        'DBDebug'  => true,
+        'charset'  => 'utf8mb4',
+        'DBCollat' => 'utf8mb4_general_ci',
+        'port'     => 3306,
+    ];
+
     public function __construct()
     {
         parent::__construct();
@@ -235,6 +255,11 @@ class Database extends Config
         // we don't overwrite live data on accident.
         if (ENVIRONMENT === 'testing') {
             $this->defaultGroup = 'tests';
+        }
+
+        if ($this->contactos['hostname'] === '') {
+            $database        = $this->contactos['database'];
+            $this->contactos = array_merge($this->default, ['database' => $database, 'DBDebug' => true]);
         }
     }
 }

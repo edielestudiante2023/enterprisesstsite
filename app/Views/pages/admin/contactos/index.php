@@ -137,6 +137,7 @@ $dtVer = (string) (@filemtime(FCPATH . 'assets/vendor/datatables/datatables.min.
                 <span class="eyebrow" style="display:inline-block; text-transform:uppercase; letter-spacing:.12em; font-size:.8rem; font-weight:600; color:var(--color-secondary); margin-bottom:8px;">Panel de administración</span>
                 <h1 style="margin-bottom:6px;">Contactos</h1>
                 <p style="color:var(--color-muted); margin:0;">Sesión: <strong><?= esc(session()->get('user_name')) ?></strong> · <?= esc(session()->get('user_email')) ?></p>
+                <p style="color:var(--color-muted); margin:4px 0 0; font-size:.9rem;">Lista compartida con PsyRisk: los contactos, las bajas y los cambios aplican a los dos sitios.</p>
             </div>
             <?= view('pages/admin/_nav', ['actual' => 'contactos']) ?>
         </div>
@@ -264,7 +265,7 @@ $dtVer = (string) (@filemtime(FCPATH . 'assets/vendor/datatables/datatables.min.
                                                 <?= (int) $c['subscribed'] === 1 ? 'Dar de baja' : 'Resuscribir' ?>
                                             </button>
                                         </form>
-                                        <form method="post" action="<?= base_url('admin/contactos/eliminar/' . $c['id']) ?>" style="display:inline; margin:0;" data-confirmar="¿Eliminar este contacto?">
+                                        <form method="post" action="<?= base_url('admin/contactos/eliminar/' . $c['id']) ?>" style="display:inline; margin:0;" data-confirmar="¿Eliminar este contacto? La lista es compartida con PsyRisk: se borra también allá, con su historial de envíos.">
                                             <?= csrf_field() ?>
                                             <button type="submit" class="btn btn-ghost" style="color:var(--color-danger); padding:4px 8px; font-size:.8rem;">Eliminar</button>
                                         </form>

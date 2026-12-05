@@ -29,7 +29,7 @@ class CsvContactImporter
     /**
      * Resultado: ['imported' => int, 'duplicates' => int, 'invalid' => array, 'total' => int]
      */
-    public function import(string $absoluteFilePath, ?int $importedByUserId = null): array
+    public function import(string $absoluteFilePath, ?string $notaOrigen = null): array
     {
         $imported   = 0;
         $duplicates = 0;
@@ -112,10 +112,9 @@ class CsvContactImporter
                     'email'       => $email,
                     'name'        => $name !== '' ? $name : null,
                     'company'     => $company !== '' ? $company : null,
-                    'notes'       => $notes !== '' ? $notes : null,
+                    'notes'       => EmailContactModel::notaConOrigen($notes, $notaOrigen),
                     'source'      => 'csv',
                     'subscribed'  => 1,
-                    'imported_by' => $importedByUserId,
                     'imported_at' => $now,
                 ]);
                 $imported++;

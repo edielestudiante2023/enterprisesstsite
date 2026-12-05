@@ -7,7 +7,7 @@
         <?php if ($status === 'success'): ?>
             <div style="font-size:3rem; margin-bottom:16px;">✓</div>
             <h1>Te diste de baja</h1>
-            <p class="lead">Hemos eliminado <strong><?= esc($email ?? 'tu correo') ?></strong> de nuestro listado de comunicaciones. No volverás a recibir correos comerciales de EnterpriseSST.</p>
+            <p class="lead">Hemos eliminado <strong><?= esc($email ?? 'tu correo') ?></strong> de nuestro listado de comunicaciones. No volverás a recibir correos comerciales de Cycloid Talent (EnterpriseSST y PsyRisk).</p>
             <p style="color:var(--color-muted); font-size:.92rem;">Si te diste de baja por error, contáctanos en <a href="mailto:notificacion.cycloidtalent@cycloidtalent.com">notificacion.cycloidtalent@cycloidtalent.com</a>.</p>
         <?php elseif ($status === 'already'): ?>
             <div style="font-size:3rem; margin-bottom:16px;">✓</div>
